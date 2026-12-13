@@ -169,8 +169,13 @@ div[data-testid="stExpander"] {
 """, unsafe_allow_html=True)
 
 
-load_dotenv(override=True)
-GROQ_API_KEY = os.getenv("GROQ_API_KEY")
+# Load API key from Streamlit Cloud Secrets or local .env file
+load_dotenv()
+
+try:
+    GROQ_API_KEY = st.secrets["GROQ_API_KEY"]
+except Exception:
+    GROQ_API_KEY = os.getenv("GROQ_API_KEY", "")
 
 
 @st.cache_resource
@@ -189,7 +194,7 @@ def generate_ai_response(prompt, max_tokens=3000, json_mode=False):
     client = get_groq_client()
 
     if client is None:
-        return "GROQ_API_KEY nahi mili. Apni .env file check karo."
+        return "GROQ_API_KEY nahi mili. Streamlit Cloud Secrets check karo."
 
     try:
         request_data = {
@@ -338,6 +343,7 @@ Lecture:
         return None
 
 
+# Initialize session state
 if "lecture_df" not in st.session_state:
     st.session_state.lecture_df = None
 
@@ -360,6 +366,7 @@ if "quiz_submitted" not in st.session_state:
     st.session_state.quiz_submitted = False
 
 
+# Sidebar navigation
 with st.sidebar:
     st.markdown("# 📚 Lecture Lens")
     st.caption("AI Learning Workspace")
@@ -387,6 +394,7 @@ with st.sidebar:
         st.rerun()
 
 
+# Main header
 st.markdown("""
 <div class="hero">
     <div class="small-label" style="color:#E1DCFF;">AI LEARNING WORKSPACE</div>
@@ -402,6 +410,7 @@ st.info(
 )
 
 
+# DASHBOARD
 if page == "Dashboard":
 
     st.markdown(
@@ -548,6 +557,7 @@ if page == "Dashboard":
         st.warning("No readable slide text was found in the uploaded PDFs.")
 
 
+# SLIDE EXPLAINER
 elif page == "Slide Explainer":
 
     st.markdown(
@@ -632,6 +642,7 @@ Slide:
                 st.markdown(answer)
 
 
+# ASK AI
 elif page == "Ask AI":
 
     st.markdown(
@@ -706,6 +717,7 @@ Instructions:
                 st.markdown(answer)
 
 
+# SMART NOTES
 elif page == "Smart Notes":
 
     st.markdown(
@@ -795,6 +807,7 @@ Lecture:
             )
 
 
+# PRACTICE QUIZ
 elif page == "Practice Quiz":
 
     st.markdown(
@@ -922,6 +935,7 @@ elif page == "Practice Quiz":
                     st.rerun()
 
 
+# Footer
 st.markdown("""
 <div class="footer">
     LECTURE LENS · BILINGUAL AI STUDY COMPANION
