@@ -102,3 +102,23 @@ AI-generated content may contain inaccuracies. Students should verify important 
 ## 9. Project Purpose
 
 Lecture Lens aims to make lecture preparation easier, improve understanding of academic concepts, and support effective exam revision through AI-assisted learning.
+## 10. Project Track and Team
+
+**Project Track:** Track B – Product Development
+
+**Team Members:**
+1. Misbah Nawaz
+2. Hafsa Noureen
+
+## 11. Limitations
+
+- Scanned PDFs may not work properly because OCR support is not currently implemented.
+- AI-generated answers may sometimes contain incorrect or incomplete information.
+- The application processes a limited portion of the extracted lecture text.
+- Slide priority classification may produce incorrect predictions.
+
+## 12. AI-Use Statement
+
+OpenAI ChatGPT was used for assistance with code debugging, understanding technical errors, and documentation drafting. Groq API is used for AI-powered content generation within the application.
+
+The team reviewed and tested the implemented features and remains responsible for the submitted work.
