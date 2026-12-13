@@ -1,0 +1,15 @@
+.env
+venv/
+venv313/
+__pycache__/
+*.pyc
+*.pdf
+*.pptx
+spm_lecture_text.txt
+labelled_slides*.csv
+conflicting_slides.csv
+incorrect_predictions.csv
+evaluation_questions.csv
+app_backup.py
+train_model_backup.py
+test_groq.py

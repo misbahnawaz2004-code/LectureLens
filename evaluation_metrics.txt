@@ -1,0 +1,7 @@
+Prompt Version: 1.0
+Model: openai/gpt-oss-120b
+Questions: 20
+Latency: 4.79 seconds
+Input Tokens: 3474
+Output Tokens: 1846
+Total Tokens: 5320

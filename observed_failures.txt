@@ -1,0 +1,18 @@
+
+Observed Failures – Lecture Lens
+
+1. The AI could not find the answer to the question about four logical dependency types.
+
+2. The AI could not find the three approaches to identifying project activities.
+
+3. The AI generated an answer about activity planning that did not fully match the expected answer.
+
+Possible Reasons:
+- Relevant lecture information may not have been included in the limited text sent to the AI.
+- The AI may miss important details when processing long lecture content.
+- The AI may generate incomplete or different answers.
+
+Improvement:
+- Improve lecture text extraction.
+- Provide more relevant lecture content to the AI.
+- Review AI-generated answers against original lecture slides.

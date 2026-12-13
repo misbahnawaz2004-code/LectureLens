@@ -1,0 +1,3 @@
+
+Prompt Version,Model,Temperature,Max Tokens,Purpose,Result
+1.0,openai/gpt-oss-120b,0.2,4000,Generate answers using lecture content,20 questions evaluated with 85% accuracy
